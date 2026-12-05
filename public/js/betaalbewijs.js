@@ -32,7 +32,7 @@ function render() {
     el(
       'header',
       { class: 'receipt-head' },
-      el('img', { src: '/img/logo-dekenij.png', width: 321, height: 400, alt: 'Dekenij Beestig' }),
+      el('img', { src: '/img/logo-liggend.png', width: 1200, height: 440, alt: 'Dekenij Beestig: Een Beestig Warme Winter' }),
       el('div', {}, el('h2', {}, 'Bewijs van betaling'), el('p', { class: 'small' }, 'Een Beestig Warme Winter · Oude Beestenmarkt, Gent · december 2026')),
     ),
     el(

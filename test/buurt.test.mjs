@@ -88,7 +88,7 @@ test('betaalbewijs: datum en referentie uit Stripe, nooit een fiscaal attest', (
 
 test('geen foto\'s van Café Copain meer als sfeerbeeld op de homepagina', () => {
   for (const name of ['drukte', 'proost', 'oesters', 'samen', 'feest']) assert.doesNotMatch(home, new RegExp(`/img/${name}`), name);
-  assert.match(home, /logo-dekenij\.png/);
+  assert.match(home, /class="nav-logo-full" src="\/img\/logo-liggend\.png"/);
   assert.match(home, /beestig-festival/);
 });
 

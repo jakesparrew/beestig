@@ -1045,3 +1045,12 @@ html:has(.prog-days) { scroll-padding-top: 84px; }
 .cause .supporters-track .slide-ph { background: rgb(255 255 255 / 6%); border-color: rgb(255 255 255 / 30%); }
 .cause .supporters-track .slide-ph a { color: rgb(255 255 255 / 80%); }
 .back-btn[hidden] { display: none; }
+
+/* Logo "Een Beestig Warme Winter" (liggend, doorzichtig) bovenaan de hero. */
+.hero-logo { margin: 0 0 16px; }
+.hero-logo img { display: block; height: clamp(72px, 9vw, 120px); width: auto; max-width: 100%; }
+
+/* Nieuw logo in het menu (liggend, doorzichtig) */
+.nav-brand .nav-logo-full { display: block; height: 54px; width: auto; }
+@media (max-width: 640px) { .nav-brand .nav-logo-full { height: 38px; } }
+.receipt-head img { height: 70px; width: auto; }
