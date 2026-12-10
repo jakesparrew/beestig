@@ -1256,7 +1256,8 @@ main.wrap.page, main.wrap > .section {
 .prog-days a { border: 2px solid var(--black); }
 .prog-days a.is-today { box-shadow: 0 0 0 3px var(--yellow), 3px 3px 0 var(--black); }
 .signup-when { color: var(--red-dark); }
-.tag-sign { color: var(--red-dark); box-shadow: inset 0 0 0 1.5px var(--red-dark); }
+.tag-sign { color: var(--red-dark); box-shadow: inset 0 0 0 1.5px var(--red-dark); display: inline-block; padding: 4px 12px 3px; border-radius: 14px; line-height: 1.25; }
+/* De vorige regel tag-sign gaf geen ruimte rond de tekst: de rand liep door de letters (melding Ran, 10/12). */
 
 /* Grote titel over de volle breedte bovenaan (vraag Ran, 07/12) */
 .hero-body > .hero-title { grid-column: 1 / -1; margin: clamp(4px, 2vw, 20px) 0 clamp(8px, 2vw, 24px); text-align: center; }
