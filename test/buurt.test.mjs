@@ -135,10 +135,11 @@ test('advertentieplek voor de Goud-sponsors midden op de pagina', () => {
   assert.ok(ad > home.indexOf('id="grondplan"') && ad < home.indexOf('id="sponsors"'));
 });
 
-test('programma: ten voordele van de vier organisaties; band met steuners bij het goede doel', () => {
+test('programma: ten voordele van de drie organisaties; band met steuners bij het goede doel', () => {
   const prog = home.slice(home.indexOf('id="programma"'), home.indexOf('id="grondplan"'));
   assert.match(prog, /Ten voordele van/);
-  for (const org of ['Gent Samen Solidair', 'Exit vzw', 'Reno vzw', 'Hospitality Hotel']) assert.match(prog, new RegExp(org));
+  for (const org of ['Gent Samen Solidair', 'Reno vzw', 'Hospitality Hotel']) assert.match(prog, new RegExp(org));
+  assert.doesNotMatch(home, /Exit vzw/);
   assert.doesNotMatch(home, /stelt een van de vier organisaties zich voor/);
   const cause = home.slice(home.indexOf('id="goede-doel"'), home.indexOf('id="doel-titel"'));
   assert.match(cause, /data-supporters/);

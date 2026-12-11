@@ -83,7 +83,7 @@ export async function startTicketPayment(id, site) {
       ],
       metadata,
       payment_intent_data: { description: `Een Beestig Warme Winter: ${title}`, metadata },
-      custom_text: { submit: { message: 'Alles gaat naar Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel. Bedankt!' } },
+      custom_text: { submit: { message: 'Alles gaat naar Gent Samen Solidair, Reno vzw en Hospitality Hotel. Bedankt!' } },
       success_url: `${site}/betaald?ok=1`,
       cancel_url: `${site}/programma`,
     });

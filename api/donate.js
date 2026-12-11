@@ -50,7 +50,7 @@ export async function POST(req) {
       metadata,
       payment_intent_data: { description: `Een Beestig Warme Winter: ${project.name}`, metadata },
       custom_text: {
-        submit: { message: 'Alles gaat naar Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel. Bedankt!' },
+        submit: { message: 'Alles gaat naar Gent Samen Solidair, Reno vzw en Hospitality Hotel. Bedankt!' },
       },
       success_url: `${site}/bedankt?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: back,

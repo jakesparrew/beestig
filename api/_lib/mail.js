@@ -10,7 +10,7 @@ import { euro, newId } from './util.js';
 
 const SIGNATURE = 'Warme groeten,\nCafé Copain, BarBroos, CLAW, Café Guido en de Dekenij Beestig';
 const FOOTER = 'Een Beestig Warme Winter · Oude Beestenmarkt, Gent · vr 18 t.e.m. di 22 december 2026';
-const CAUSES = 'Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel';
+const CAUSES = 'Gent Samen Solidair, Reno vzw en Hospitality Hotel';
 const RESEND = 'https://api.resend.com';
 
 export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
@@ -172,7 +172,7 @@ export function donationThanks({ name, amountCents, projectName, projectSlug, si
 Bedankt! Je gift van ${euro(amountCents)} voor "${projectName}" is goed aangekomen.
 
 Wat gebeurt er met je geld?
-Alles wat we inzamelen gaat naar vier Gentse organisaties die dak- en thuislozen helpen: ${CAUSES}. Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen, en ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar. Eind januari 2027 maken we bekend hoeveel naar welke organisatie gaat.
+Alles wat we inzamelen gaat naar drie Gentse organisaties die dak- en thuislozen helpen: ${CAUSES}. Bij de laatste telling in Gent hadden 2.490 mensen geen vaste, veilige plek om te wonen, en ongeveer 1 op de 6 van hen was tussen 16 en 25 jaar. Eind januari 2027 maken we bekend hoeveel naar welke organisatie gaat.
 
 Volg de teller: ${site}/#doneer
 Zelf je vrienden warm maken? Deel deze link: ${share}

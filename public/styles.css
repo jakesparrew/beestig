@@ -1402,3 +1402,6 @@ main.wrap.page, main.wrap > .section {
 .stand-card .cta-row { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .stand-card .btn-warm { background: var(--red-dark); color: #fff; }
 @media (max-width: 600px) { .stand-days { grid-template-columns: 1fr; } }
+
+/* Drie goede doelen na het schrappen van Exit vzw (Ran, 11/12): rij van drie, ook op de gsm. */
+.brand-logos:has(> li:last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 840px; }

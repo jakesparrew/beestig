@@ -152,7 +152,7 @@ const SCHEMA = [
 
   // ---------- startinhoud (wordt nooit overschreven) ----------
   `insert into projects (slug, name, description, sort) values
-     ('warme-pot', 'De Warme Pot', 'De algemene pot. Wordt verdeeld over Gent Samen Solidair, Exit vzw, Reno vzw en Hospitality Hotel.', 0),
+     ('warme-pot', 'De Warme Pot', 'De algemene pot. Wordt verdeeld over Gent Samen Solidair, Reno vzw en Hospitality Hotel.', 0),
      ('verzoeknummer', 'Verzoeknummertje', 'Zet je nummer in je boodschap. We geven het door aan de DJ.', 10),
      ('soepverdeling', 'Warmste soepverdeling', 'Je vrije bijdrage voor de soep van maandag 21 december.', 20),
      ('kerstbrunch', 'Kerstbrunch voor de buurt', 'Je vrije bijdrage voor de brunch van zaterdag 19 december.', 30)
