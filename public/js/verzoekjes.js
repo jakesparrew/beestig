@@ -1,15 +1,48 @@
 // LED-scherm met de verzoeknummers: QR-code links en rechts, de top 5 van de wachtrij en het totaal.
 import qrcode from '/vendor/qrcode.mjs';
-import { $, $$, animateMoney, el, euro, getJson } from './common.js';
-import { sparkBurst } from './motion.js';
+import { $, $$, animateMoney, el, euro, getJson, reducedMotion } from './common.js';
+import { heroParticles, sparkBurst } from './motion.js';
+
+const PLACES = 5;
 
 const qr = qrcode(0, 'M');
 qr.addData(`${location.origin}/actie/verzoeknummer#geef`);
 qr.make();
 for (const node of $$('[data-qr]')) node.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+heroParticles($('#snow'));
 
 let seen = null; // sleutels van de vorige top 5; null = eerste keer laden
 const key = (r) => `${r.createdAt}|${r.song}`;
+
+const row = (r, i, isNew) => {
+  const node = el(
+    'li',
+    isNew ? { class: 'is-new' } : {},
+    el('span', { class: 'pos' }, String(i + 1)),
+    el('div', {}, el('p', { class: r.song.length > 26 ? 'song is-long' : 'song' }, r.song), el('p', { class: 'who' }, `Aangevraagd door ${r.name || 'een warme ziel'}`)),
+    el('span', { class: 'amount' }, r.amountCents == null ? '' : euro(r.amountCents)),
+  );
+  // Vaste naam per verzoekje, zodat de browser de kaart naar haar nieuwe plaats laat glijden.
+  node.style.viewTransitionName = `nummer-${r.createdAt.replace(/\D/g, '')}`;
+  return node;
+};
+
+const freeRow = (i, isFirst) =>
+  el(
+    'li',
+    { class: 'is-free' },
+    el('span', { class: 'pos' }, String(i + 1)),
+    isFirst ? el('div', {}, el('p', { class: 'song' }, 'Jouw nummer hier?'), el('p', { class: 'who' }, 'Scan de QR-code en kies wat de DJ draait')) : el('div'),
+  );
+
+function draw({ queue, waiting }, isNew) {
+  $('#queue').replaceChildren(
+    ...queue.map((r, i) => row(r, i, isNew(r))),
+    ...Array.from({ length: PLACES - queue.length }, (_, n) => freeRow(queue.length + n, n === 0)),
+  );
+  const rest = waiting - queue.length;
+  $('#more').textContent = rest > 0 ? `en nog ${rest} ${rest === 1 ? 'nummer' : 'nummers'} in de wachtrij` : '';
+}
 
 async function refresh() {
   let data;
@@ -19,36 +52,18 @@ async function refresh() {
     return; // Wifi even weg: laat staan wat er staat.
   }
   animateMoney($('#total'), data.totalCents);
-  $('#goal').textContent = `van ${euro(data.goalCents)}`;
-  $('#bar').style.width = `${Math.max(2, Math.min(100, (data.totalCents / data.goalCents) * 100))}%`;
+  $('#goal').textContent = euro(data.goalCents);
+  $('#meter').style.setProperty('--fill', `${Math.max(2, Math.min(100, (data.totalCents / data.goalCents) * 100))}%`);
 
-  const keys = data.queue.map(key);
-  if (seen && keys.join() === seen.join()) return showMore(data);
+  const keys = [...data.queue.map(key), data.waiting];
+  if (seen && keys.join() === seen.join()) return;
   // Nieuw = minder dan een minuut geleden betaald (dus niet: opgeschoven nadat de DJ er een draaide).
-  const isNew = (r) => seen !== null && !seen.includes(key(r)) && Date.now() - Date.parse(r.createdAt) < 60_000;
-  $('#queue').replaceChildren(
-    ...data.queue.map((r, i) =>
-      el(
-        'li',
-        isNew(r) ? { class: 'is-new' } : {},
-        el('b', {}, String(i + 1)),
-        el('div', {}, el('p', { class: r.song.length > 28 ? 'song is-long' : 'song' }, r.song), el('p', { class: 'who' }, `Aangevraagd door ${r.name || 'een warme ziel'}`)),
-        el('span', { class: 'amount' }, r.amountCents == null ? '' : euro(r.amountCents)),
-      ),
-    ),
-  );
-  if (data.queue.some(isNew)) sparkBurst({ count: 140, spread: 1.2 });
+  const before = seen;
+  const isNew = (r) => before !== null && !before.includes(key(r)) && Date.now() - Date.parse(r.createdAt) < 60_000;
   seen = keys;
-  showMore(data);
-}
-
-function showMore({ waiting, queue }) {
-  const rest = waiting - queue.length;
-  $('#more').textContent = !waiting
-    ? 'De wachtrij is leeg. Scan de QR-code en kies het eerste nummer!'
-    : rest > 0
-      ? `en nog ${rest} ${rest === 1 ? 'nummer' : 'nummers'} in de wachtrij`
-      : '';
+  if (before && document.startViewTransition && !reducedMotion()) document.startViewTransition(() => draw(data, isNew));
+  else draw(data, isNew);
+  if (data.queue.some(isNew)) sparkBurst({ count: 160, spread: 1.2 });
 }
 
 refresh();
