@@ -1,4 +1,4 @@
-import { isAdmin, isJsonRequest, unauthorized } from './_lib/auth.js';
+import { isAdmin, isDj, isJsonRequest, unauthorized } from './_lib/auth.js';
 import { listPartners, programDays } from './_lib/content.js';
 import { listRegistrations } from './_lib/forms.js';
 import { listDonations, songsForDj } from './_lib/gifts.js';
@@ -65,11 +65,16 @@ const ACTIONS = {
   'flush-mail': () => op.flushMails(),
 };
 
+/** Het enige wat het DJ-wachtwoord (DJ_PASSWORD) mag. */
+const DJ_ACTIONS = ['songs', 'song-played', 'hide-donation'];
+
 /** POST /api/admin { action, ... } */
 export async function POST(req) {
-  if (!(await isAdmin(req))) return unauthorized();
+  const admin = await isAdmin(req);
+  if (!admin && !isDj(req)) return unauthorized();
   if (!isJsonRequest(req)) return json({ error: 'Verwacht JSON.' }, 415);
   const body = (await readJson(req)) ?? {};
+  if (!admin && !DJ_ACTIONS.includes(body.action)) return unauthorized();
   const handler = ACTIONS[body.action];
   if (!handler) return json({ error: 'Onbekende actie.' }, 400);
   const result = await handler(body, siteUrl(req));

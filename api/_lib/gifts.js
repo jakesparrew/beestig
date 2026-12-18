@@ -204,11 +204,11 @@ export async function songQueue(limit = 5) {
   };
 }
 
-/** Voor de DJ (achter de beheerlogin): de hele wachtrij en de laatste vijf gedraaide nummers, met id. */
+/** Voor de DJ (achter de login van /dj): de hele wachtrij en de laatste vijf gedraaide nummers, met id. */
 export async function songsForDj() {
   const [queue, played] = await Promise.all([query(SONG_QUEUE_SQL, [200]), query(SONGS_PLAYED_SQL)]);
   return {
-    queue: queue.map((r) => ({ id: r.id, name: r.name, song: r.message, amountCents: r.amount_cents, createdAt: r.created_at })),
+    queue: queue.map((r) => ({ id: r.id, name: r.name, song: r.message, amountCents: r.hide_amount ? null : r.amount_cents, createdAt: r.created_at })),
     played: played.map((r) => ({ id: r.id, name: r.name, song: r.message })),
   };
 }
