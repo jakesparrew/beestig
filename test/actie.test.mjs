@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { renderActionPage } from '../api/actie.js';
+import { GET, renderActionPage } from '../api/actie.js';
 
 const meta = (html, attr) => html.match(new RegExp(`<meta ${attr} content="([^"]*)"`))[1];
 
@@ -26,4 +26,10 @@ test('actiepagina: lange uitleg wordt ingekort, lege uitleg krijgt een standaard
 
 test('onbekende actie: de gewone pagina', () => {
   assert.match(renderActionPage(null), /<meta property="og:title" content="Steun deze actie · Een Beestig Warme Winter">/);
+});
+
+test('de oude link van de verzoeknummers stuurt door naar /verzoekjes', async () => {
+  const res = await GET(new Request('https://www.beestig.gent/api/actie?slug=verzoeknummer'));
+  assert.equal(res.status, 307);
+  assert.equal(res.headers.get('location'), '/verzoekjes#geef');
 });

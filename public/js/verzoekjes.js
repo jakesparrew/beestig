@@ -1,16 +1,24 @@
-// LED-scherm met de verzoeknummers: QR-code links en rechts, de top 5 van de wachtrij en het totaal.
+// Verzoeknummers op één link: het LED-scherm (QR-codes, top 5 van de wachtrij, totaal) en het aanvraagformulier.
 import qrcode from '/vendor/qrcode.mjs';
-import { $, $$, animateMoney, el, euro, getJson, reducedMotion } from './common.js';
+import { $, $$, animateMoney, el, euro, getJson, reducedMotion, wireDonateForm } from './common.js';
 import { heroParticles, sparkBurst } from './motion.js';
 
 const PLACES = 5;
 
-// Wie deze link op een gsm opent, wil zelf een nummer aanvragen: meteen naar het formulier. ?scherm toont toch het scherm.
-const isPhone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
-if (isPhone && !new URLSearchParams(location.search).has('scherm')) location.replace('/actie/verzoeknummer#geef');
+wireDonateForm($('#donate-form'), { project: 'verzoeknummer' });
+
+// Geen muispijl op het LED-scherm: ze verdwijnt na 3 seconden stilstand.
+let idle;
+const wake = () => {
+  document.body.classList.remove('is-idle');
+  clearTimeout(idle);
+  idle = setTimeout(() => document.body.classList.add('is-idle'), 3000);
+};
+addEventListener('pointermove', wake);
+wake();
 
 const qr = qrcode(0, 'M');
-qr.addData(`${location.origin}/actie/verzoeknummer#geef`);
+qr.addData(`${location.origin}/verzoekjes`);
 qr.make();
 for (const node of $$('[data-qr]')) node.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
 heroParticles($('#snow'));
@@ -36,7 +44,7 @@ const freeRow = (i, isFirst) =>
     'li',
     { class: 'is-free' },
     el('span', { class: 'pos' }, String(i + 1)),
-    isFirst ? el('div', {}, el('p', { class: 'song' }, 'Jouw nummer hier?'), el('p', { class: 'who' }, 'Scan de QR-code en kies wat de DJ draait')) : el('div'),
+    isFirst ? el('div', {}, el('p', { class: 'song' }, 'Jouw nummer hier?'), el('p', { class: 'who' }, 'Kies wat de DJ draait, vanaf € 5')) : el('div'),
   );
 
 function draw({ queue, waiting }, isNew) {
@@ -65,7 +73,9 @@ async function refresh() {
   const before = seen;
   const isNew = (r) => before !== null && !before.includes(key(r)) && Date.now() - Date.parse(r.createdAt) < 60_000;
   seen = keys;
-  if (before && document.startViewTransition && !reducedMotion()) document.startViewTransition(() => draw(data, isNew));
+  // Niet laten glijden voor wie het formulier invult: tijdens de animatie reageert de pagina niet op een tik.
+  const onScreen = innerWidth > 600 && scrollY < 10;
+  if (before && onScreen && document.startViewTransition && !reducedMotion()) document.startViewTransition(() => draw(data, isNew));
   else draw(data, isNew);
   if (data.queue.some(isNew)) sparkBurst({ count: 160, spread: 1.2 });
 }

@@ -400,3 +400,10 @@ setInterval(() => document.visibilityState === 'visible' && loadSummary(), 30_00
 for (const node of document.querySelectorAll('[data-until]')) {
   if (Date.now() > Date.parse(node.dataset.until)) node.hidden = true;
 }
+
+/* Verzoeknummers: de eerste drie van de wachtrij, zolang het blok er staat. */
+if ($('#verzoekjes')?.hidden === false) {
+  getJson('/api/donations?verzoekjes=1')
+    .then(({ queue }) => $('#song-queue').replaceChildren(...queue.slice(0, 3).map((r, i) => el('li', {}, el('b', {}, `Nummer ${i + 1}`), ` ${r.song}, voor ${r.name || 'een warme ziel'}`))))
+    .catch(() => {}); // zonder wachtrij blijft de uitnodiging staan
+}
