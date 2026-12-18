@@ -1406,3 +1406,11 @@ main.wrap.page, main.wrap > .section {
 
 /* Drie goede doelen na het schrappen van Exit vzw (Ran, 11/12): rij van drie, ook op de gsm. */
 .brand-logos:has(> li:last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 840px; }
+
+/* Band "Met de steun van onze sponsors" bovenaan: wit blok zoals de cafés, alle logo's even groot (Ran, 16/12). */
+.sponsor-band { padding-block: 20px 16px; }
+.sponsor-band .brand-logos.sponsor-band-logos { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; max-width: 1300px; }
+.sponsor-band .brand a, .sponsor-band .brand > span { height: clamp(70px, 7.5vw, 104px); padding: 10px 12px; border-radius: 14px; }
+.sponsor-band .partner-name { font-weight: 800; font-size: 0.95rem; color: var(--ink); }
+.sponsor-band-more { margin: 12px 0 0; font-size: 0.85rem; }
+@media (max-width: 640px) { .sponsor-band .brand-logos.sponsor-band-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .sponsor-band .brand a, .sponsor-band .brand > span { height: 60px; padding: 6px; } }

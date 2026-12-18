@@ -231,6 +231,24 @@ function renderSupporters(partners) {
   second.replaceChildren(...make());
 }
 
+/**
+ * Band "Met de steun van onze sponsors" bovenaan: de sponsors uit /admin (Goud, Zilver, Brons) en daarna
+ * de vaste logo's uit de HTML, allemaal even groot. Partners (pakket 'partner') staan in "Zij steunen al".
+ */
+function renderSponsorBand(partners) {
+  const list = $('[data-sponsor-band]');
+  if (!list) return;
+  const order = ['goud', 'zilver', 'brons'];
+  const sponsors = partners.filter((p) => order.includes(p.tier)).sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier));
+  const fixed = [...list.querySelectorAll('.sponsor-fixed')];
+  // Zonder link toch een vakje (span), zodat elk logo even groot staat.
+  const tile = (p) => {
+    const content = p.logoUrl ? el('img', { src: p.logoUrl, alt: p.name, loading: 'lazy' }) : el('span', { class: 'partner-name' }, p.name);
+    return p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener' }, content) : el('span', {}, content);
+  };
+  list.replaceChildren(...sponsors.map((p) => el('li', { class: `brand brand-light tier-${p.tier}` }, tile(p))), ...fixed);
+}
+
 function renderPartners(partners) {
   if (!partners.length) return;
   $('#partners').hidden = false;
@@ -256,6 +274,7 @@ function renderPartners(partners) {
   const goud = coworkList(partners);
   if (goud.length) $$('[data-cowork] .cowork-logos').forEach((node) => node.replaceChildren(...goud.map((n) => n.cloneNode(true))));
   renderSupporters(partners);
+  renderSponsorBand(partners);
 
   // Advertentieplek midden op de pagina (Goud): zolang er geen eigen advertentie staat, hun logo's met link.
   const adPartners = partners.filter((p) => p.tier === 'goud');
