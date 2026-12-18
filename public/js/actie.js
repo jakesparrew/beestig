@@ -1,10 +1,36 @@
-import { $, euro, getJson, initAccountNav, markDonationsClosed, paragraphs, renderCounter, renderWall, share, wireDonateForm } from './common.js';
+import { $, $$, el, euro, getJson, initAccountNav, markDonationsClosed, paragraphs, renderCounter, renderWall, share, wireDonateForm } from './common.js';
 import { reveal } from './motion.js';
 import { wireRegistrations } from './register.js';
 
 const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean)[1] ?? '');
 const url = `${location.origin}/actie/${encodeURIComponent(slug)}`;
 const form = $('#donate-form');
+
+/** Verzoeknummer (QR-code op het LED-scherm): eerst het nummer en je naam, dan het bedrag, vanaf € 5. */
+function songForm() {
+  $('#geef-titel').textContent = 'Vraag je nummer aan';
+  const song = $('[name=message]', form);
+  const name = $('[name=name]', form);
+  song.required = true;
+  song.placeholder = 'bv. Wham! - Last Christmas';
+  $('.label-text', song.parentNode).replaceChildren('Welk nummer wil je horen? ', el('span', { class: 'optional' }, '(artiest en titel)'));
+  $('.label-text', name.parentNode).replaceChildren('Je naam ', el('span', { class: 'optional' }, '(komt met je nummer op het grote scherm)'));
+  $('fieldset', form).before(song.parentNode, name.parentNode);
+  $$('[name=amount]', form).forEach((radio, i) => {
+    const euros = [5, 10, 20, 50][i];
+    radio.value = euros * 100;
+    radio.nextElementSibling.textContent = `€ ${euros}`;
+  });
+  const slider = $('.amount-slider input', form);
+  slider.min = 5;
+  slider.setAttribute('aria-label', 'Schuif naar een bedrag tussen 5 en 50 euro');
+  $('.amount-slider p span', form).textContent = '€ 5';
+  const custom = $('[name=custom]', form);
+  custom.value = 10;
+  $('.optional', custom.parentNode).textContent = '(vanaf € 5; wie meer geeft, staat hoger in de wachtrij)';
+  $('button[type=submit]', form).firstChild.data = 'Vraag aan voor';
+}
+if (slug === 'verzoeknummer') songForm();
 
 wireDonateForm(form, { project: slug });
 wireRegistrations();

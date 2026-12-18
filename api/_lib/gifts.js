@@ -8,6 +8,10 @@ export const GOAL_CENTS = 1_500_000;
 export const MIN_CENTS = 200;
 export const MAX_CENTS = 1_000_000;
 
+/** Verzoeknummers zijn giften voor deze actie; het nummer staat in de boodschap. */
+export const SONG_PROJECT = 'verzoeknummer';
+export const SONG_MIN_CENTS = 500;
+
 /** Valideert wat de browser stuurt: { error } of een nette gift. */
 export function parseDonation(body, projectSlugs) {
   const amountCents = Number(body?.amountCents);
@@ -19,6 +23,10 @@ export function parseDonation(body, projectSlugs) {
   const name = clean(body.name, 60);
   const message = clean(body.message, 140);
   if (containsLink(name) || containsLink(message)) return { error: 'Links zijn niet toegestaan in je naam of boodschap.' };
+  if (projectSlug === SONG_PROJECT) {
+    if (!message) return { error: 'Welk nummer wil je horen? Vul de artiest en de titel in.' };
+    if (amountCents < SONG_MIN_CENTS) return { error: 'Een nummer aanvragen kan vanaf € 5.' };
+  }
   return {
     amountCents,
     projectSlug,
@@ -177,6 +185,44 @@ export async function summary(projectSlug = null) {
     })),
     top: top.map((r) => ({ name: r.name, message: r.message, amountCents: r.amount_cents, project: r.project })),
   };
+}
+
+/* ---------- verzoeknummers ---------- */
+
+const SONGS = `from donations where project_slug = '${SONG_PROJECT}' and source = 'online'
+  and message is not null and not hidden and refunded_cents = 0`;
+
+/** Wie het meeste geeft, staat bovenaan; bij gelijke bedragen gaat wie eerst gaf voor. */
+export const SONG_QUEUE_SQL = `select id, name, message, amount_cents, hide_amount, created_at, (count(*) over ())::int as waiting
+  ${SONGS} and played_at is null order by amount_cents desc, created_at, id limit $1`;
+export const SONGS_PLAYED_SQL = `select id, name, message ${SONGS} and played_at is not null order by played_at desc limit 5`;
+
+/** Voor het LED-scherm (publiek): de top 5, zonder id's of e-mailadressen. */
+export async function songQueue(limit = 5) {
+  const [rows, totals] = await Promise.all([query(SONG_QUEUE_SQL, [limit]), donationTotals()]);
+  return {
+    goalCents: GOAL_CENTS,
+    totalCents: totals.totalCents,
+    waiting: rows[0]?.waiting ?? 0,
+    queue: rows.map((r) => ({ name: r.name, song: r.message, amountCents: r.hide_amount ? null : r.amount_cents, createdAt: r.created_at })),
+  };
+}
+
+/** Voor de DJ (achter de beheerlogin): de hele wachtrij en de laatste vijf gedraaide nummers, met id. */
+export async function songsForDj() {
+  const [queue, played] = await Promise.all([query(SONG_QUEUE_SQL, [200]), query(SONGS_PLAYED_SQL)]);
+  return {
+    queue: queue.map((r) => ({ id: r.id, name: r.name, song: r.message, amountCents: r.amount_cents, createdAt: r.created_at })),
+    played: played.map((r) => ({ id: r.id, name: r.name, song: r.message })),
+  };
+}
+
+export async function setSongPlayed(id, played) {
+  const rows = await query(
+    `update donations set played_at = case when $2 then now() end where id = $1 and project_slug = '${SONG_PROJECT}' returning id`,
+    [id, Boolean(played)],
+  );
+  return rows.length > 0;
 }
 
 export async function donationsForEmail(email) {

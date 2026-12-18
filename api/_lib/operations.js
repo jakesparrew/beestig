@@ -9,7 +9,7 @@ import {
   saveProgramItem,
 } from './content.js';
 import { FORMS, getRegistration, listRegistrations, registrationCounts, setRegistrationStatus, STATUSES } from './forms.js';
-import { addCashEntry, deleteCashEntry, donationTotals, getStripe, setDonationHidden } from './gifts.js';
+import { addCashEntry, deleteCashEntry, donationTotals, getStripe, setDonationHidden, setSongPlayed } from './gifts.js';
 import { flushOutbox, mailConfigured, registrationApproved, sendMail, waitingMails } from './mail.js';
 import { deletePost, parsePost, savePost, sendPost, subscriberCounts } from './newsletter.js';
 import { approveAction, createProject, getProject, parseProjectFields, updateProject } from './projects.js';
@@ -81,6 +81,10 @@ export async function deleteCash({ id }) {
 
 export async function hideDonation({ id, hidden = true }) {
   return (await setDonationHidden(String(id ?? ''), hidden)) ? { ok: true } : fail('Gift niet gevonden.', 404);
+}
+
+export async function songPlayedOp({ id, played = true }) {
+  return (await setSongPlayed(String(id ?? ''), played)) ? { ok: true } : fail('Verzoekje niet gevonden.', 404);
 }
 
 export async function saveProjectOp(body) {

@@ -4,4 +4,6 @@ Disallow: /admin
 Disallow: /account
 Disallow: /bedankt
 Disallow: /teller
+Disallow: /verzoekjes
+Disallow: /dj
 Disallow: /api/

@@ -144,11 +144,12 @@ export function wireDonateForm(form, { project } = {}) {
   const custom = $('[name=custom]', form);
   const slider = $('.amount-slider input', form);
   const quick = $$('[name=amount]', form);
+  const minCents = Number(slider.min) * 100;
 
   // Snelkeuze, slider, veld en de knop "Geef € 25" tonen altijd hetzelfde bedrag.
   const sync = () => {
     const cents = amountFromForm(form);
-    const valid = Number.isInteger(cents) && cents >= 200;
+    const valid = Number.isInteger(cents) && cents >= minCents;
     quick.forEach((r) => (r.checked = Number(r.value) === cents));
     // Opnieuw opzoeken: na een mislukte poging is de inhoud van de knop vervangen.
     const label = $('[data-submit-amount]', form);
@@ -172,8 +173,14 @@ export function wireDonateForm(form, { project } = {}) {
     const data = new FormData(form);
     const amountCents = amountFromForm(form);
     error.textContent = '';
-    if (!Number.isInteger(amountCents) || amountCents < 200) {
-      error.textContent = 'Kies een bedrag van minstens € 2.';
+    if (!Number.isInteger(amountCents) || amountCents < minCents) {
+      error.textContent = `Kies een bedrag van minstens ${euro(minCents)}.`;
+      return;
+    }
+    const message = $('[name=message]', form);
+    if (message.required && !message.value.trim()) {
+      error.textContent = 'Welk nummer wil je horen? Vul de artiest en de titel in.';
+      message.focus();
       return;
     }
     button.disabled = true;

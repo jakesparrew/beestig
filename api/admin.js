@@ -1,7 +1,7 @@
 import { isAdmin, isJsonRequest, unauthorized } from './_lib/auth.js';
 import { listPartners, programDays } from './_lib/content.js';
 import { listRegistrations } from './_lib/forms.js';
-import { listDonations } from './_lib/gifts.js';
+import { listDonations, songsForDj } from './_lib/gifts.js';
 import { json, readJson, siteUrl } from './_lib/http.js';
 import { TOOLS } from './_lib/mcp.js';
 import { listPosts, listSubscribers } from './_lib/newsletter.js';
@@ -45,6 +45,8 @@ const ACTIONS = {
   kassa: (b) => op.addCash({ label: b.label, amountCents: Number(b.amountCents), project: b.project }),
   'delete-kassa': op.deleteCash,
   'hide-donation': op.hideDonation,
+  songs: () => songsForDj(), // wachtrij voor /dj
+  'song-played': op.songPlayedOp,
   project: op.saveProjectOp,
   'approve-actie': (b, site) => op.approveActionOp(b, site),
   status: (b, site) => op.setStatusOp(b, site),
