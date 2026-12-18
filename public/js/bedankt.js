@@ -23,6 +23,7 @@ async function checkGift(attempt = 0) {
   if (gift.status === 'paid') {
     $('#status-line').textContent = 'Je gift is goed aangekomen';
     $('#thanks-text').textContent = `${gift.name ? `${gift.name}, je` : 'Je'} gift van ${euro(gift.amountCents)} voor "${gift.projectName}" is binnen. Alles gaat naar Gentse dak- en thuislozen, en elke euro blijft in Gent.`;
+    if (gift.projectSlug === 'verzoeknummer') $('#thanks-text').textContent += ' Je nummer staat in de wachtrij van de DJ.';
     if (gift.projectSlug && gift.projectSlug !== 'warme-pot') {
       // Deel de actie, niet de startpagina: zo groeit de actie verder.
       shareUrl = `${location.origin}/actie/${encodeURIComponent(gift.projectSlug)}`;

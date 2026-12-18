@@ -33,6 +33,7 @@ const SCHEMA = [
   `alter table donations add column if not exists hidden boolean not null default false`,
   `alter table donations add column if not exists hide_amount boolean not null default false`,
   `alter table donations add column if not exists refunded_cents int not null default 0`,
+  `alter table donations add column if not exists played_at timestamptz`, // verzoeknummer: gedraaid door de DJ
   `create index if not exists donations_payment_intent on donations (payment_intent)`,
   `create index if not exists donations_email on donations (email)`,
 
