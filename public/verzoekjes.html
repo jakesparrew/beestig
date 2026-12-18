@@ -4,15 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verzoeknummers · Een Beestig Warme Winter</title>
+  <meta name="description" content="Kies wat de DJ draait in de kerstserre, vanaf € 5. Elke euro gaat naar Gentse dak- en thuislozen.">
   <meta name="robots" content="noindex">
+  <meta property="og:title" content="Vraag je nummer aan · Een Beestig Warme Winter">
+  <meta property="og:description" content="Kies wat de DJ draait in de kerstserre, vanaf € 5. Elke euro gaat naar Gentse dak- en thuislozen.">
+  <meta property="og:image" content="https://www.beestig.gent/og-warme-winter.jpg">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Voor het LED-scherm in de serre, in de stijl van de homepage: rood papier, sneeuw, witte kaarten met
-       een dikke zwarte rand en het stierenhoofd op de balk. Open fullscreen (F11).
-       Alles schaalt met --u: 1% van de hoogte, of minder op een smal scherm. */
+    /* Eén link voor alles, in de stijl van de homepage: rood papier, sneeuw en witte kaarten met een dikke zwarte rand.
+       Groot scherm: .screen vult het hele LED-scherm (open fullscreen met F11), het formulier staat eronder, buiten beeld.
+       Gsm (onderaan in deze stijl): eerst het formulier, dan de wachtrij.
+       Het scherm schaalt met --u: 1% van de hoogte, of minder op een smal scherm. */
     @font-face { font-family: 'Archivo'; src: url('/fonts/archivo.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
     @font-face { font-family: 'Fraunces'; src: url('/fonts/fraunces.woff2') format('woff2-variations'); font-weight: 600 900; }
     :root {
@@ -23,23 +28,27 @@
       --shadow: calc(var(--u) * 0.8) calc(var(--u) * 0.8) 0 var(--black);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
+    html { scrollbar-width: none; scroll-behavior: smooth; }
     body {
-      font-family: 'Archivo', system-ui, sans-serif; color: var(--black); overflow: hidden; cursor: none;
+      margin: 0; font-family: 'Archivo', system-ui, sans-serif; color: var(--black);
       background: var(--red) url('/img/achtergrond-sneeuw.jpg') center top / calc(var(--u) * 90) auto repeat;
-      display: grid; grid-template-columns: calc(var(--u) * 37) minmax(0, 1fr) calc(var(--u) * 37); grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .is-idle, .is-idle * { cursor: none; }
+    .screen {
+      height: 100vh; display: grid; grid-template-columns: calc(var(--u) * 37) minmax(0, 1fr) calc(var(--u) * 37); grid-template-rows: auto minmax(0, 1fr) auto;
       gap: calc(var(--u) * 2.4) calc(var(--u) * 4); padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 3.5);
     }
-    body > * { position: relative; z-index: 1; }
+    body > *, .screen > * { position: relative; z-index: 1; }
     .snow { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; pointer-events: none; }
     h1, .song, .pos, .qr p, .sticker { font-family: var(--display); font-weight: 900; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
 
-    .logo { justify-self: center; align-self: center; height: calc(var(--u) * 16); width: auto; filter: drop-shadow(0 calc(var(--u) * 0.6) 0 rgb(29 29 27 / 35%)); }
+    .logo { justify-self: center; align-self: center; }
+    .logo img { display: block; height: calc(var(--u) * 16); width: auto; filter: drop-shadow(0 calc(var(--u) * 0.6) 0 rgb(29 29 27 / 35%)); }
     h1 { align-self: center; margin: 0; text-align: center; color: #fff; font-size: calc(var(--u) * 7.4); line-height: 0.98; letter-spacing: -0.01em; text-shadow: calc(var(--u) * 0.55) calc(var(--u) * 0.55) 0 var(--black); }
     h1 span { color: var(--yellow); }
     .sticker { justify-self: center; align-self: center; display: grid; place-items: center; width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; background: var(--yellow); border: var(--border); box-shadow: var(--shadow); text-align: center; text-transform: uppercase; font-size: calc(var(--u) * 2.2); line-height: 1.12; transform: rotate(-7deg); }
 
-    .qr { align-self: center; text-align: center; background: #fff; border: var(--border); border-radius: calc(var(--u) * 3.5); box-shadow: var(--shadow); padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 2.2); }
+    .qr { align-self: center; text-align: center; color: inherit; text-decoration: none; background: #fff; border: var(--border); border-radius: calc(var(--u) * 3.5); box-shadow: var(--shadow); padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 2.2); }
     .qr svg { width: 100%; height: auto; display: block; }
     .qr p { margin: calc(var(--u) * 1.6) 0 0; font-size: calc(var(--u) * 4.2); line-height: 1; }
     .qr small { display: inline-block; margin-top: calc(var(--u) * 1.2); padding: calc(var(--u) * 0.5) calc(var(--u) * 1.6); border-radius: 99px; background: var(--black); color: var(--yellow); font-size: calc(var(--u) * 1.9); font-weight: 800; white-space: nowrap; }
@@ -73,27 +82,100 @@
     .meter span { display: block; width: var(--fill); height: 100%; border-radius: inherit; background: var(--red); transition: width 2s cubic-bezier(.2,.8,.2,1); }
     .meter::after { content: ''; position: absolute; top: 50%; left: var(--fill); width: calc(var(--u) * 8); height: calc(var(--u) * 8); transform: translate(-50%, -50%); border-radius: 50%; border: var(--border); box-shadow: calc(var(--u) * 0.4) calc(var(--u) * 0.4) 0 var(--black); background: #fff url('/img/stierenkop.png') center 55% / 76% auto no-repeat; transition: left 2s cubic-bezier(.2,.8,.2,1); }
     .spark-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9; }
+
+    /* Het formulier */
+    .ask { padding: 40px 16px 48px; }
+    .ask form { max-width: 600px; margin: 0 auto; padding: clamp(18px, 5vw, 32px); background: #fff; border: 4px solid var(--black); border-radius: 24px; box-shadow: 7px 7px 0 var(--black); font-size: 17px; line-height: 1.45; }
+    .ask h2 { margin: 0 0 18px; font: 900 2.2rem/1 var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+    .ask fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .ask legend, .label-text { padding: 0; font-weight: 800; }
+    .optional { font-weight: 500; font-size: 0.9em; }
+    .field { display: grid; gap: 5px; margin-bottom: 16px; }
+    .field input { width: 100%; min-height: 48px; padding: 8px 14px; font: inherit; color: inherit; background: #fff; border: 2px solid var(--black); border-radius: 12px; }
+    .amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 10px; }
+    .amounts label { position: relative; }
+    .amounts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .amounts span { display: grid; place-items: center; min-height: 50px; border: 2px solid var(--black); border-radius: 12px; font-weight: 900; }
+    .amounts input:checked + span { background: var(--yellow); box-shadow: 3px 3px 0 var(--black); }
+    .amount-slider input { display: block; width: 100%; height: 40px; margin: 0; accent-color: var(--red); cursor: pointer; }
+    .amount-slider p { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 0.85rem; font-weight: 700; }
+    .check { display: flex; gap: 10px; align-items: center; min-height: 40px; }
+    .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--red-dark); }
+    .ask button { width: 100%; min-height: 60px; margin-top: 12px; padding: 8px 16px; font: inherit; font-size: 1.2rem; font-weight: 900; color: #fff; background: var(--red-dark); border: 3px solid var(--black); border-radius: 99px; box-shadow: 4px 4px 0 var(--black); cursor: pointer; }
+    .ask button:disabled { opacity: 0.6; }
+    .ask :focus-visible, .amounts input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+    .form-error { margin: 12px 0 0; color: var(--red-dark); font-weight: 800; }
+    .form-error:empty { display: none; }
+    .ask .fine { margin: 14px 0 0; font-size: 0.85rem; }
+
+    @media (max-width: 600px) {
+      :root { --u: 5px; }
+      body { display: flex; flex-direction: column; gap: 20px; padding: 16px 16px 32px; }
+      .screen { display: contents; }
+      .screen .qr, .sticker, .ask h2 { display: none; }
+      .ask { order: 1; padding: 0; }
+      .list { order: 2; }
+      .total { order: 3; grid-template-columns: 1fr auto; align-items: end; gap: 22px 12px; padding: 14px 18px 24px; }
+      .total .meter { grid-column: 1 / -1; order: 1; }
+      .total strong { font-size: 25px; }
+      .song:not(.is-long) { font-size: 16px; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-  <img class="logo" src="/img/titel-warme-winter.png" width="990" height="450" alt="Een Beestig Warme Winter">
+  <main class="screen">
+  <a class="logo" href="/"><img src="/img/titel-warme-winter.png" width="990" height="450" alt="Een Beestig Warme Winter"></a>
   <h1>Vraag je<br><span>nummer</span> aan!</h1>
   <div class="sticker">Elke euro<br>blijft in<br>Gent</div>
 
-  <div class="qr"><div data-qr></div><p>Scan en kies</p><small>Vanaf € 5 per nummer</small></div>
+  <a class="qr" href="#geef"><div data-qr></div><p>Scan en kies</p><small>Vanaf € 5 per nummer</small></a>
   <div class="list">
     <ol id="queue"></ol>
     <p class="more" id="more"></p>
   </div>
-  <div class="qr"><div data-qr></div><p>Scan en kies</p><small>Meer geven = hoger staan</small></div>
+  <a class="qr" href="#geef"><div data-qr></div><p>Scan en kies</p><small>Meer geven = hoger staan</small></a>
 
   <div class="total">
     <p>Samen al <strong id="total">€ 0</strong></p>
     <div class="meter" id="meter"><span></span></div>
     <p>van <strong id="goal">€ 15.000</strong></p>
   </div>
+  </main>
+
+  <section class="ask" id="geef" aria-labelledby="geef-titel">
+    <form id="donate-form" novalidate>
+      <h2 id="geef-titel">Vraag je nummer aan</h2>
+      <label class="field"><span class="label-text">Welk nummer wil je horen? <span class="optional">(artiest en titel)</span></span>
+        <input name="message" maxlength="140" required placeholder="bv. Wham! - Last Christmas">
+      </label>
+      <label class="field"><span class="label-text">Je naam <span class="optional">(komt mee op het grote scherm)</span></span>
+        <input name="name" maxlength="60" autocomplete="name">
+      </label>
+      <fieldset>
+        <legend>Hoeveel geef je?</legend>
+        <div class="amounts">
+          <label><input type="radio" name="amount" value="500"><span>€ 5</span></label>
+          <label><input type="radio" name="amount" value="1000" checked><span>€ 10</span></label>
+          <label><input type="radio" name="amount" value="2000"><span>€ 20</span></label>
+          <label><input type="radio" name="amount" value="5000"><span>€ 50</span></label>
+        </div>
+        <div class="amount-slider">
+          <input type="range" min="5" max="50" step="1" value="10" autocomplete="off" aria-label="Schuif naar een bedrag tussen 5 en 50 euro">
+          <p aria-hidden="true"><span>€ 5</span><span>€ 50</span></p>
+        </div>
+        <label class="field"><span class="label-text">Of typ je bedrag <span class="optional">(vanaf € 5; wie meer geeft, staat hoger)</span></span>
+          <input name="custom" inputmode="decimal" autocomplete="off" value="10">
+        </label>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="hideAmount"> <span>Toon mijn bedrag niet</span></label>
+      <label class="check"><input type="checkbox" name="newsletter"> <span>Hou me op de hoogte via de nieuwsbrief</span></label>
+      <button type="submit">Vraag aan voor<span data-submit-amount></span></button>
+      <p class="form-error" role="alert"></p>
+      <p class="fine">Veilig betalen via Stripe met Bancontact, kaart, Apple Pay of Google Pay. Alles gaat naar Gent Samen Solidair, Reno vzw en Hospitality Hotel. Je krijgt een betaalbewijs; dat is geen fiscaal attest. <a href="/privacy">Privacy</a></p>
+    </form>
+  </section>
 
   <script type="module" src="/js/verzoekjes.js"></script>
 </body>

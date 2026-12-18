@@ -23,7 +23,7 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 | `/vrijwilligers` | Vrijwilligers kiezen een shift; volle shifts zijn dicht |
 | `/account` | Inloggen met een link (geen wachtwoord) |
 | `/teller` | Voor het LED-scherm in de serre |
-| `/verzoekjes` | LED-scherm met de verzoeknummers: QR-code links en rechts, top 5 van de wachtrij, totaalbalk |
+| `/verzoekjes` | Verzoeknummers: LED-scherm (QR-code links en rechts, top 5 van de wachtrij, totaalbalk) en aanvraagformulier op één link |
 | `/dj` | Voor de DJ (login van het beheer): nummers afvinken, terugzetten of verbergen |
 | `/admin` | Beheer |
 | `/privacy` | Privacyverklaring |
@@ -40,7 +40,8 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 - `?voor=<actie>` toont één actie, `?qr=0` laat de QR-code weg
 
 **Verzoeknummers (`/verzoekjes` en `/dj`):**
-- op een gsm stuurt `/verzoekjes` door naar het aanvraagformulier (`?scherm` toont toch het scherm)
+- op een gsm staat het formulier bovenaan; op een groot scherm staat het onder het LED-scherm (`/verzoekjes#geef`)
+- `/actie/verzoeknummer` stuurt door naar `/verzoekjes`
 - een verzoekje is een gewone gift voor de actie `verzoeknummer`, vanaf € 5 (`SONG_MIN_CENTS`); het nummer staat in de boodschap
 - wie meer geeft, staat hoger; bij gelijke bedragen gaat wie eerst gaf voor
 - "Gedraaid" haalt een nummer uit de wachtrij, "Verberg" ook van de warme muur; het geld blijft meetellen

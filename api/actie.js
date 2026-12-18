@@ -31,6 +31,8 @@ export function renderActionPage(project) {
 
 export async function GET(req) {
   const slug = new URL(req.url).searchParams.get('slug') ?? '';
+  // Verzoeknummers hebben één eigen pagina, met het formulier en het LED-scherm samen.
+  if (slug === 'verzoeknummer') return new Response(null, { status: 307, headers: { location: '/verzoekjes#geef' } });
   // undefined = database even onbereikbaar: dan de gewone pagina, actie.js probeert het zelf opnieuw.
   const found = /^[a-z0-9-]{1,48}$/.test(slug) ? await getProject(slug).catch(() => undefined) : null;
   const project = found?.active ? found : null;

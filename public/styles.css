@@ -1367,6 +1367,8 @@ main.wrap.page, main.wrap > .section {
 .teaser-facts b { display: inline-block; min-width: 5.5em; }
 .teaser-text .cta-row { margin: 18px 0 0; }
 @media (max-width: 700px) { .teaser-card { grid-template-columns: 1fr; } .teaser-poster { width: min(70%, 280px); margin: 0 auto; } }
+.teaser-solo { grid-template-columns: 1fr; }
+.teaser-facts:empty { display: none; }
 .teaser-action[hidden] { display: none; }
 .teaser-card .btn-warm { background: var(--red-dark); color: #fff; }
 @media (max-width: 700px) { .teaser-facts b { display: block; min-width: 0; } }
