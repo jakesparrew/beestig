@@ -10,7 +10,6 @@ export const MAX_CENTS = 1_000_000;
 
 /** Verzoeknummers zijn giften voor deze actie; het nummer staat in de boodschap. */
 export const SONG_PROJECT = 'verzoeknummer';
-export const SONG_MIN_CENTS = 500;
 
 /** Valideert wat de browser stuurt: { error } of een nette gift. */
 export function parseDonation(body, projectSlugs) {
@@ -23,10 +22,7 @@ export function parseDonation(body, projectSlugs) {
   const name = clean(body.name, 60);
   const message = clean(body.message, 140);
   if (containsLink(name) || containsLink(message)) return { error: 'Links zijn niet toegestaan in je naam of boodschap.' };
-  if (projectSlug === SONG_PROJECT) {
-    if (!message) return { error: 'Welk nummer wil je horen? Vul de artiest en de titel in.' };
-    if (amountCents < SONG_MIN_CENTS) return { error: 'Een nummer aanvragen kan vanaf € 5.' };
-  }
+  if (projectSlug === SONG_PROJECT && !message) return { error: 'Welk nummer wil je horen? Vul de artiest en de titel in.' };
   return {
     amountCents,
     projectSlug,

@@ -44,7 +44,7 @@ const freeRow = (i, isFirst) =>
     'li',
     { class: 'is-free' },
     el('span', { class: 'pos' }, String(i + 1)),
-    isFirst ? el('div', {}, el('p', { class: 'song' }, 'Jouw nummer hier?'), el('p', { class: 'who' }, 'Kies wat de DJ draait, vanaf € 5')) : el('div'),
+    isFirst ? el('div', {}, el('p', { class: 'song' }, 'Jouw nummer hier?'), el('p', { class: 'who' }, 'Kies wat de DJ draait, vanaf € 2')) : el('div'),
   );
 
 function draw({ queue, waiting }, isNew) {

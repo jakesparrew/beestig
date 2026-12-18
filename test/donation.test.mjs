@@ -70,10 +70,9 @@ test('geheimen vergelijken in constante tijd, ook bij andere lengte', () => {
   assert.equal(sameSecret('abc', 'abcd'), false);
 });
 
-test('een verzoeknummer heeft een nummer nodig en kan vanaf € 5', () => {
-  const ask = (fields) => parseDonation({ amountCents: 500, project: 'verzoeknummer', message: 'Wham! - Last Christmas', ...fields }, [...slugs, 'verzoeknummer']);
+test('een verzoeknummer heeft een nummer nodig en kan vanaf € 2', () => {
+  const ask = (fields) => parseDonation({ amountCents: 200, project: 'verzoeknummer', message: 'Wham! - Last Christmas', ...fields }, [...slugs, 'verzoeknummer']);
   assert.equal(ask({}).message, 'Wham! - Last Christmas');
   assert.match(ask({ message: '  ' }).error, /Welk nummer/);
-  assert.match(ask({ amountCents: 499 }).error, /vanaf € 5/);
-  assert.equal(parseDonation({ amountCents: 200, project: 'warme-pot' }, slugs).error, undefined);
+  assert.match(ask({ amountCents: 199 }).error, /tussen € 2/);
 });
