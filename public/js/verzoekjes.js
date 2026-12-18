@@ -5,6 +5,10 @@ import { heroParticles, sparkBurst } from './motion.js';
 
 const PLACES = 5;
 
+// Wie deze link op een gsm opent, wil zelf een nummer aanvragen: meteen naar het formulier. ?scherm toont toch het scherm.
+const isPhone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+if (isPhone && !new URLSearchParams(location.search).has('scherm')) location.replace('/actie/verzoeknummer#geef');
+
 const qr = qrcode(0, 'M');
 qr.addData(`${location.origin}/actie/verzoeknummer#geef`);
 qr.make();

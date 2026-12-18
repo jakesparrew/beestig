@@ -40,6 +40,7 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 - `?voor=<actie>` toont één actie, `?qr=0` laat de QR-code weg
 
 **Verzoeknummers (`/verzoekjes` en `/dj`):**
+- op een gsm stuurt `/verzoekjes` door naar het aanvraagformulier (`?scherm` toont toch het scherm)
 - een verzoekje is een gewone gift voor de actie `verzoeknummer`, vanaf € 5 (`SONG_MIN_CENTS`); het nummer staat in de boodschap
 - wie meer geeft, staat hoger; bij gelijke bedragen gaat wie eerst gaf voor
 - "Gedraaid" haalt een nummer uit de wachtrij, "Verberg" ook van de warme muur; het geld blijft meetellen
