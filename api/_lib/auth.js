@@ -8,13 +8,18 @@ import { sameSecret } from './util.js';
  * Zonder beide is het beheer dicht. Een andere site kan geen Authorization-header meesturen
  * en de sessiecookie is SameSite=Lax, dus CSRF is uitgesloten.
  */
-export async function isAdmin(req) {
-  const password = process.env.ADMIN_PASSWORD;
+function hasPassword(req, password) {
   const header = req.headers.get('authorization') ?? '';
-  if (password && header.startsWith('Basic ')) {
-    const decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
-    if (sameSecret(decoded.slice(decoded.indexOf(':') + 1), password)) return true;
-  }
+  if (!password || !header.startsWith('Basic ')) return false;
+  const decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
+  return sameSecret(decoded.slice(decoded.indexOf(':') + 1), password);
+}
+
+/** Apart, eenvoudig wachtwoord voor /dj. Opent alleen DJ_ACTIONS (api/admin.js), nooit de rest van het beheer. */
+export const isDj = (req) => hasPassword(req, process.env.DJ_PASSWORD);
+
+export async function isAdmin(req) {
+  if (hasPassword(req, process.env.ADMIN_PASSWORD)) return true;
   const user = await currentUser(req).catch(() => null);
   return Boolean(user?.isAdmin);
 }

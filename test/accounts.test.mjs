@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isMcpClient } from '../api/_lib/auth.js';
+import * as admin from '../api/admin.js';
+import { isAdmin, isDj, isMcpClient } from '../api/_lib/auth.js';
 import { signSession, verifySession } from '../api/_lib/accounts.js';
 
 process.env.SESSION_SECRET = 'test-geheim-van-minstens-zestien-tekens';
@@ -44,4 +45,26 @@ test('MCP: alleen met het juiste, lange token', () => {
   process.env.MCP_TOKEN = 'kort';
   assert.equal(isMcpClient(req('Bearer kort')), false, 'te kort token = uit');
   delete process.env.MCP_TOKEN;
+});
+
+test('het DJ-wachtwoord opent alleen de wachtrij, niet het beheer', async () => {
+  const before = { ADMIN_PASSWORD: process.env.ADMIN_PASSWORD, DJ_PASSWORD: process.env.DJ_PASSWORD };
+  const req = (password, body) =>
+    new Request('https://x.be/api/admin', {
+      method: body ? 'POST' : 'GET',
+      headers: { 'content-type': 'application/json', authorization: `Basic ${btoa(`beheer:${password}`)}` },
+      body: body && JSON.stringify(body),
+    });
+  process.env.ADMIN_PASSWORD = 'geheim-beheer';
+  process.env.DJ_PASSWORD = 'dj-test';
+  assert.equal(isDj(req('dj-test')), true);
+  assert.equal(isDj(req('fout')), false);
+  assert.equal(await isAdmin(req('dj-test')), false);
+  assert.equal((await admin.GET(req('dj-test'))).status, 401);
+  for (const action of ['kassa', 'post-send', 'test-mail', 'status', 'bestaat-niet']) {
+    assert.equal((await admin.POST(req('dj-test', { action }))).status, 401, action);
+  }
+  delete process.env.DJ_PASSWORD;
+  assert.equal(isDj(req('')), false, 'zonder DJ_PASSWORD is die ingang dicht');
+  for (const [key, value] of Object.entries(before)) value === undefined ? delete process.env[key] : (process.env[key] = value);
 });

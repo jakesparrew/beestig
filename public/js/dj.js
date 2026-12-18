@@ -1,4 +1,4 @@
-// Voor de DJ: de wachtrij van de verzoeknummers afvinken. Zelfde login als /admin.
+// Voor de DJ: de wachtrij van de verzoeknummers afvinken. Login: het DJ-wachtwoord, of dezelfde als /admin.
 import { $, el, euro } from './common.js';
 import { act, api, setRefresher, setUnauthorizedHandler, state, store, stored } from './admin-core.js';
 

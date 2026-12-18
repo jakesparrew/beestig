@@ -45,6 +45,7 @@ De site van de kerstserre op de Oude Beestenmarkt in Gent (vr 18 t.e.m. di 22 de
 - een verzoekje is een gewone gift voor de actie `verzoeknummer`, vanaf € 2 (`MIN_CENTS`, zoals elke gift); het nummer staat in de boodschap
 - wie meer geeft, staat hoger; bij gelijke bedragen gaat wie eerst gaf voor
 - "Gedraaid" haalt een nummer uit de wachtrij, "Verberg" ook van de warme muur; het geld blijft meetellen
+- `/dj` opent met `DJ_PASSWORD` (alleen de wachtrij, niet de rest van het beheer) of met de login van `/admin`
 
 ## Beweging en ontwerp
 
@@ -77,6 +78,7 @@ Alle sleutels staan in Vercel onder Settings → Environment Variables. Lokaal s
 |---|---|---|
 | `DATABASE_URL` | Neon | ingesteld |
 | `ADMIN_PASSWORD` | Wachtwoord voor `/admin` | ingesteld |
+| `DJ_PASSWORD` | Apart wachtwoord dat alleen `/dj` opent | ingesteld (productie) |
 | `SESSION_SECRET` | Accounts (ondertekende sessiecookie) | ingesteld |
 | `MCP_TOKEN` | Toegang voor Claude tot `/api/mcp` | ingesteld |
 | `CRON_SECRET` | Beveiligt de dagelijkse opruimtaak (`/api/cleanup`) | ingesteld (productie) |
