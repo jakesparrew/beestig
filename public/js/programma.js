@@ -75,7 +75,7 @@ function tagsFor(item, forms) {
   if (item.highlight) tags.push(el('span', { class: 'tag tag-hot' }, 'Niet te missen'));
   if (item.link.startsWith('form:')) {
     const spec = forms?.[item.link.slice(5)];
-    tags.push(el('span', { class: 'tag tag-sign' }, spec?.closed ? 'Volzet of afgesloten' : spec?.ticketUrl ? 'Tickets via Ticketbalie' : spec?.closes ? `Inschrijven tot ${deadline(spec.closes)}` : 'Inschrijven'));
+    tags.push(el('span', { class: 'tag tag-sign' }, spec?.closed ? 'Inschrijvingen afgesloten' : spec?.ticketUrl ? 'Tickets via Ticketbalie' : spec?.closes ? `Inschrijven tot ${deadline(spec.closes)}` : 'Inschrijven'));
   }
   if (item.link.startsWith('project:')) tags.push(el('span', { class: 'tag tag-give' }, 'Voor het goede doel'));
   return tags.length ? el('p', { class: 'prog-tags' }, ...tags) : null;
