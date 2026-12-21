@@ -82,7 +82,7 @@ export const FORMS = {
   bingo: {
     title: 'Xmas Bingo',
     intro: 'Maandag 21 december, van 19 tot 22 uur. 10 rondes, met prijzen. Kies: € 25 per persoon all-in voor alle 10 rondes (vooraf online betalen), of € 3 per ronde (ter plaatse betalen). Alles gaat naar het goede doel.',
-    closes: '2026-12-21T16:00:00+01:00',
+    closes: '2026-12-21T22:00:00+01:00',
     price: '€ 25 per persoon all-in (10 rondes) of € 3 per ronde',
     ticketUrl: TICKET_LINKS.bingo,
     confirmation:
