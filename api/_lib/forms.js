@@ -65,7 +65,7 @@ export const FORMS = {
   quiz: {
     title: 'Quizmas: de Beestige Quiz',
     intro: 'Dinsdag 22 december, van 19 tot 22 uur. Inschrijven kost € 30 per ploeg van maximaal 4 personen. Alles gaat naar het goede doel.',
-    closes: '2026-12-22T16:00:00+01:00',
+    closes: '2026-12-22T19:00:00+01:00',
     price: '€ 30 per ploeg (max. 4 personen)',
     ticketUrl: TICKET_LINKS.quiz,
     confirmation:
